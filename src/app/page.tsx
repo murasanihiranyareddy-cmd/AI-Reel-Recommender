@@ -18,7 +18,8 @@ import { recommendNextReel } from "@/lib/engine/recommender";
 export default function Home() {
   const [activeScenarioKey, setActiveScenarioKey] = useState("trap");
 
-  const activeScenario = SCENARIO_PRESETS[activeScenarioKey] || SCENARIO_PRESETS.trap;
+  const activeScenario =
+    SCENARIO_PRESETS[activeScenarioKey] || SCENARIO_PRESETS.trap;
 
   // Run the recommendation engine dynamically on the active scenario
   const result = recommendNextReel(activeScenario.interactions, {
@@ -27,7 +28,10 @@ export default function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-[#f7f6f0] text-neutral-950 selection:bg-[#d9381e] selection:text-white lab-grid-pattern">
+    <main
+      className="min-h-screen bg-[#f7f6f0] text-neutral-950 selection:bg-[#d9381e] selection:text-white lab-grid-pattern"
+      aria-label="AI Reel Recommender analysis laboratory"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
         {/* BRAND & SCENARIO LAB HEADER */}
         <LabHeader
@@ -81,12 +85,12 @@ export default function Home() {
         {/* FEATURE 11: DECISION TRAIL */}
         <DecisionTrail result={result} />
 
-        {/* FEATURE 9: EXPLANATION ENGINE (SIMPLE / TECHNICAL) */}
+        {/* FEATURE 9: EXPLANATION ENGINE */}
         <ExplanationViewer result={result} />
 
         {/* FEATURE 12: SIGNATURE EDITORIAL CLOSING */}
         <SignatureFooter />
       </div>
-    </div>
+    </main>
   );
 }
